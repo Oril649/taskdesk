@@ -1010,6 +1010,8 @@ const rawApi = {
   githubApp: () => call<GithubAppState>('GET', '/api/github/app'),
   /** Uses the person's own GitHub App (`null`: back to Taskdesk Agents); another app signs them out (`signedOut`). */
   setGithubApp: (app: { slug: string; clientId: string } | null) => call<GithubAppState>('POST', '/api/github/app', app ?? { reset: true }),
+  /** Signs the person out of GitHub (gh and the app's token); the person's own click, refused for agents. */
+  githubLogout: () => call<{ signedOut: boolean; login: string | null; left: string[] }>('POST', '/api/github/logout', {}),
   /** Removes one computer (its key; none: the one of the phone's pairing): its copies go, the other devices keep theirs. */
   siteLoginsRemoveMac: (publicKey?: string) => call<{ ok: boolean }>('POST', '/api/site-logins/mac/remove', publicKey ? { publicKey } : {}),
   /** Sets up a computer for the vaults (`mac`: which one; its own key); the person's own click. */

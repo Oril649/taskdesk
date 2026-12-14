@@ -4556,6 +4556,23 @@ export function App() {
         hint: tr("The GitHub row of Connectors: its GitHub App and the repositories agents may use"),
         run: () => setSettings("connector-github"),
       },
+      {
+        id: "github-sign-out",
+        label: tr("GitHub: Sign out…"),
+        group: "Taskdesk",
+        hint: tr("Opens Settings › GitHub with Sign out ready: two clicks sign out"),
+        // Never signs out by itself: it only opens the page and puts the focus on the button (once the login is known).
+        run: () => {
+          setSettings("connector-github");
+          let tries = 0;
+          const focus = () => {
+            const b = document.querySelector<HTMLButtonElement>('[data-testid="gh-sign-out"]');
+            if (b) b.focus();
+            else if (++tries < 30) setTimeout(focus, 100);
+          };
+          setTimeout(focus, 0);
+        },
+      },
       ...(mp
         ? [
             {

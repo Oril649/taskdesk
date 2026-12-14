@@ -44,7 +44,7 @@ const SECTION_WORDS: Partial<Record<SettingsId, string>> = {
   folders: "connectors per folder project mcp",
   passwords: "passwords keys website logins vaults 1password bitwarden keepass logins credentials cards",
   secrets: "secrets keys api key tokens token oauth client env environment variables credentials bot token app password",
-  "connector-github": "github git gh sign in repositories repos app",
+  "connector-github": "github git gh sign in sign out log out logout repositories repos app",
   mac: "computer mac laptop desktop pc pair run commands keep awake sleep computer use private sessions",
   phone: "iphone android mobile phone app pair qr",
   chats: "personal assistant chats chat apps messengers whatsapp telegram slack discord email channel",
@@ -204,7 +204,7 @@ export const SETTINGS_INDEX: SettingsEntry[] = [
   { section: "folders", label: "Per folder", words: "connectors per folder project", only: ["mp"] }, // i18n-ignore
   { section: "connectors", label: "Per folder", group: "Connectors per folder", words: "connectors per folder project", only: ["single"] }, // i18n-ignore
   // GitHub: the GitHub row's detail inside Connectors (the sign-in and its GitHub App)
-  { section: "connector-github", label: "Signed in", words: "github sign in login gh git account" }, // i18n-ignore
+  { section: "connector-github", label: "Signed in", words: "github sign in login gh git account sign out log out logout disconnect" }, // i18n-ignore
   { section: "connector-github", label: "GitHub App", words: "github app taskdesk agents installation" }, // i18n-ignore
   { section: "connector-github", label: "Repositories", words: "github repos pick install access" }, // i18n-ignore
   { section: "connector-github", label: "Use your own GitHub App", words: "own github app self host self-hosted client id slug device flow" }, // i18n-ignore
